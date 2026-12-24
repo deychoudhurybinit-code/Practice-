@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,6 +74,64 @@ transform:scale(1.05);
 color:#f4b400;
 }
 
+/* Architecture Pricing */
+.pricing{
+padding:40px 30px;
+background:#050505;
+}
+
+.pricing h2{
+text-align:center;
+color:#f4b400;
+margin-bottom:30px;
+}
+
+.pricing-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+max-width:1100px;
+margin:auto;
+}
+
+.price-card{
+background:#111;
+padding:22px;
+border-radius:10px;
+border:1px solid #333;
+transition:0.3s;
+}
+
+.price-card:hover{
+transform:scale(1.03);
+border-color:#f4b400;
+}
+
+.price-card h3{
+color:#f4b400;
+margin-top:0;
+}
+
+.price{
+font-size:24px;
+font-weight:bold;
+color:#fff;
+margin:15px 0 5px;
+}
+
+.price small{
+font-size:14px;
+color:#aaa;
+font-weight:normal;
+}
+
+.price-note{
+text-align:center;
+color:#aaa;
+margin-top:25px;
+font-size:14px;
+}
+
 /* Highlight Section */
 .highlight{
 background:#0b1f3a;
@@ -111,6 +170,96 @@ text-align:center;
 padding:15px;
 color:#aaa;
 }
+
+/* Premium Clubbed Plan */
+.premium-card{
+background:linear-gradient(145deg,#0b1f3a,#111);
+border:2px solid #f4b400;
+}
+
+.premium-card h3{
+color:#f4b400;
+}
+
+.premium-card ul{
+padding-left:20px;
+line-height:2;
+color:#ddd;
+}
+
+.premium-price{
+font-size:32px;
+font-weight:bold;
+color:#f4b400;
+margin-top:20px;
+}
+
+/* Admin Panel */
+.admin-section{
+background:#080808;
+padding:25px;
+text-align:center;
+}
+
+.admin-section button,
+.admin-box button{
+padding:12px 22px;
+background:#f4b400;
+border:none;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+margin:8px;
+}
+
+.admin-box{
+display:none;
+max-width:500px;
+margin:20px auto;
+background:#111;
+padding:25px;
+border:1px solid #f4b400;
+border-radius:10px;
+}
+
+.admin-box h2{
+color:#f4b400;
+}
+
+.admin-box input{
+width:90%;
+padding:12px;
+margin:10px 0;
+background:#222;
+border:1px solid #555;
+color:#fff;
+border-radius:5px;
+}
+
+.admin-dashboard{
+display:none;
+max-width:700px;
+margin:20px auto;
+background:#111;
+padding:25px;
+border:1px solid #f4b400;
+border-radius:10px;
+text-align:left;
+}
+
+.admin-dashboard h2{
+color:#f4b400;
+text-align:center;
+}
+
+.admin-dashboard p{
+border-bottom:1px solid #333;
+padding:10px;
+}
+
+#loginError{
+color:#ff5555;
+}
 </style>
 
 </head>
@@ -144,6 +293,100 @@ color:#aaa;
     </div>
 </section>
 
+<!-- Architecture Pricing Section -->
+<section class="pricing">
+
+<h2>Our Architecture Service Rates</h2>
+
+<div class="pricing-grid">
+
+    <div class="price-card">
+        <h3>1. Architectural 2D Floor Plan</h3>
+        <p>Architectural floor plans designed as per Vastu guidelines.</p>
+        <div class="price">₹8 <small>/sqft</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>2. 3D Front Elevation</h3>
+        <p>Modern and realistic 3D front elevation design.</p>
+        <div class="price">₹21,000 <small>/project</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>3. Electrical & Plumbing Drawings</h3>
+        <p>Detailed electrical and plumbing layout drawings.</p>
+        <div class="price">₹7 <small>/sqft</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>4. Structural Drawings</h3>
+        <p>Structural design and technical drawings.</p>
+        <div class="price">₹12 <small>/sqft</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>5. Estimation & Costing</h3>
+        <p>Detailed construction estimation and cost calculation.</p>
+        <div class="price">₹2 <small>/sqft</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>6. Site Visit & Inspection</h3>
+        <p>Professional site visits and construction inspections.</p>
+        <div class="price">₹2,000 <small>/visit</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>7. Interior Design – Basic</h3>
+        <p>Essential interior planning and basic design solutions.</p>
+        <div class="price">₹60 <small>/sqft</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>8. Interior Design – Medium</h3>
+        <p>Enhanced interior design with medium-level finishing.</p>
+        <div class="price">₹110 <small>/sqft</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>9. Interior Design – High Finish</h3>
+        <p>Premium interior design with high-quality finishing.</p>
+        <div class="price">₹140 <small>/sqft</small></div>
+    </div>
+
+    <div class="price-card">
+        <h3>10. Walkthrough Video</h3>
+        <p>3D walkthrough video for visualizing your designed project.</p>
+        <div class="price">₹15 <small>/sqft</small></div>
+    </div>
+
+    <!-- NEW PREMIUM CLUBBED PLAN -->
+    <div class="price-card premium-card">
+        <h3>⭐ DCCV Premium Clubbed Architecture Plan</h3>
+
+        <p>Complete architectural package with five site visits included.</p>
+
+        <ul>
+            <li>2D Architectural Floor Plan – Vastu Guidelines</li>
+            <li>Electrical & Plumbing Drawings</li>
+            <li>Structural Drawings</li>
+            <li>Estimation & Costing</li>
+            <li>5 Site Visits & Inspection – Included</li>
+        </ul>
+
+        <div class="premium-price">₹32 <small>/sqft</small></div>
+
+        <p>One package. Five services.</p>
+    </div>
+
+</div>
+
+<p class="price-note">
+    *Final service charges depend on project requirements and applicable scope of work.
+</p>
+
+</section>
+
 <section class="highlight">
     <h2>Why Choose DCCV?</h2>
     <p>
@@ -159,9 +402,114 @@ color:#aaa;
     <button onclick="alert('Contact DCCV for Architecture Services')">Book Consultation</button>
 </section>
 
+<!-- ADMIN PANEL -->
+<section class="admin-section">
+
+    <button onclick="openAdmin()">Admin Login</button>
+
+    <div class="admin-box" id="adminLogin">
+
+        <h2>DCCV Admin Panel</h2>
+
+        <p>Enter Admin Password</p>
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter password"
+        >
+
+        <br>
+
+        <button onclick="loginAdmin()">Login</button>
+
+        <p id="loginError"></p>
+
+    </div>
+
+    <div class="admin-dashboard" id="adminDashboard">
+
+        <h2>DCCV Architecture Admin Dashboard</h2>
+
+        <p><strong>Department:</strong> Architecture</p>
+
+        <p><strong>2D Floor Plan:</strong> ₹8/sqft</p>
+
+        <p><strong>3D Front Elevation:</strong> ₹21,000/project</p>
+
+        <p><strong>Electrical & Plumbing:</strong> ₹7/sqft</p>
+
+        <p><strong>Structural Drawings:</strong> ₹12/sqft</p>
+
+        <p><strong>Estimation & Costing:</strong> ₹2/sqft</p>
+
+        <p><strong>Site Visit:</strong> ₹2,000/visit</p>
+
+        <p><strong>Interior Basic:</strong> ₹60/sqft</p>
+
+        <p><strong>Interior Medium:</strong> ₹110/sqft</p>
+
+        <p><strong>Interior High Finish:</strong> ₹140/sqft</p>
+
+        <p><strong>Walkthrough Video:</strong> ₹15/sqft</p>
+
+        <p><strong>Premium Clubbed Plan:</strong> ₹32/sqft</p>
+
+        <p><strong>Premium Plan Includes:</strong> 5 Site Visits</p>
+
+        <button onclick="logoutAdmin()">Logout</button>
+
+    </div>
+
+</section>
+
 <footer>
     <p>© 2026 DCCV | DEY CHOUDHURY CONSTRUCTION VENTURES</p>
 </footer>
+
+<script>
+
+/* ADMIN LOGIN */
+
+function openAdmin(){
+    document.getElementById("adminLogin").style.display="block";
+}
+
+function loginAdmin(){
+
+    const password = document.getElementById("adminPassword").value;
+
+    // Front-end demonstration only.
+    // Replace with server-side authentication for production.
+    const correctPassword = "joymaaKali23#";
+
+    if(password === correctPassword){
+
+        document.getElementById("adminLogin").style.display="none";
+
+        document.getElementById("adminDashboard").style.display="block";
+
+        document.getElementById("loginError").innerText="";
+
+        document.getElementById("adminPassword").value="";
+
+    }else{
+
+        document.getElementById("loginError").innerText="Incorrect Password!";
+
+    }
+
+}
+
+function logoutAdmin(){
+
+    document.getElementById("adminDashboard").style.display="none";
+
+    document.getElementById("adminLogin").style.display="none";
+
+}
+
+</script>
 
 </body>
 </html>
