@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -107,6 +108,55 @@ border-radius:50%;
 color:white;
 text-decoration:none;
 }
+
+/* ADMIN PANEL */
+.admin-box{
+background:#111;
+padding:30px;
+margin:30px auto;
+max-width:600px;
+border-radius:10px;
+text-align:center;
+border:1px solid #f4b400;
+}
+
+.admin-box h3{
+color:#f4b400;
+}
+
+.admin-actions{
+display:flex;
+gap:10px;
+}
+
+.edit-btn{
+background:#2196F3;
+color:white;
+}
+
+.delete-btn{
+background:#e53935;
+color:white;
+}
+
+.logout-btn{
+background:#555;
+color:white;
+}
+
+.admin-controls{
+display:none;
+margin-top:10px;
+}
+
+.admin-controls button{
+width:48%;
+}
+
+#adminDashboard{
+display:none;
+}
+
 </style>
 </head>
 
@@ -117,6 +167,7 @@ text-decoration:none;
 <h1>DCCV</h1>
 <div>
 <a href="index.html">Home</a>
+<a href="#adminPanel">Admin</a>
 </div>
 </nav>
 </header>
@@ -131,7 +182,7 @@ text-decoration:none;
 <input type="text" id="pname" placeholder="Property Name">
 <input type="text" id="pprice" placeholder="Price">
 <textarea id="pdesc" placeholder="Description"></textarea>
-<input type="file" id="pimage">
+<input type="file" id="pimage" accept="image/*">
 <button onclick="addProperty()">Add Property</button>
 </div>
 
@@ -144,9 +195,46 @@ text-decoration:none;
 <button onclick="book()">Book Now</button>
 </div>
 
+<!-- ADMIN PANEL -->
+<div class="admin-box" id="adminPanel">
+
+<h3>🔐 DCCV ADMIN PANEL</h3>
+
+<div id="adminLogin">
+
+<input type="password" id="adminPassword"
+placeholder="Enter Admin Password">
+
+<button onclick="adminLogin()">Admin Login</button>
+
+</div>
+
+<div id="adminDashboard">
+
+<h3>Welcome, Administrator</h3>
+
+<p>Manage Property Listings</p>
+
+<p id="propertyCount"></p>
+
+<button class="logout-btn" onclick="adminLogout()">
+Logout
+</button>
+
+<div id="adminPropertyList"></div>
+
+</div>
+
+</div>
+
 <a class="whatsapp" href="https://wa.me/918402933354">Chat</a>
 
 <script>
+
+// ADMIN PASSWORD
+const ADMIN_PASSWORD = "joymaaKali23#";
+
+let isAdmin = false;
 
 // DEFAULT + SAVED DATA
 let properties = JSON.parse(localStorage.getItem("properties")) || [
@@ -170,33 +258,62 @@ desc:"Perfect for office or showroom."
 }
 ];
 
-// DISPLAY
+// SAVE DATA
+function saveProperties(){
+localStorage.setItem("properties",JSON.stringify(properties));
+}
+
+// DISPLAY PROPERTIES
 function displayProperties(){
+
 const grid = document.getElementById("propertyGrid");
 grid.innerHTML = "";
 
-properties.forEach(p=>{
+properties.forEach((p,index)=>{
+
 grid.innerHTML += `
 <div class="card">
-<img src="${p.img}">
+
+<img src="${p.img}" alt="Property Image">
+
 <div class="card-content">
+
 <h3>${p.name}</h3>
+
 <p class="price">${p.price}</p>
+
 <p>${p.desc}</p>
-<button onclick="enquire('${p.name}')">Enquire</button>
+
+<button onclick="enquire(${index})">Enquire</button>
+
+${isAdmin ? `
+<div class="admin-controls" style="display:flex">
+
+<button class="edit-btn" onclick="editProperty(${index})">
+Edit
+</button>
+
+<button class="delete-btn" onclick="deleteProperty(${index})">
+Delete
+</button>
+
+</div>
+` : ""}
+
 </div>
 </div>
 `;
-});
-}
 
-displayProperties();
+});
+
+}
 
 // ADD PROPERTY
 function addProperty(){
-let name = document.getElementById("pname").value;
-let price = document.getElementById("pprice").value;
-let desc = document.getElementById("pdesc").value;
+
+let name = document.getElementById("pname").value.trim();
+let price = document.getElementById("pprice").value.trim();
+let desc = document.getElementById("pdesc").value.trim();
 let file = document.getElementById("pimage").files[0];
 
 if(!name || !price || !desc || !file){
@@ -204,9 +321,15 @@ alert("Fill all fields!");
 return;
 }
 
+if(!file.type.startsWith("image/")){
+alert("Please select a valid image!");
+return;
+}
+
 let reader = new FileReader();
 
 reader.onload = function(e){
+
 let newProperty = {
 name:name,
 price:price,
@@ -215,41 +338,207 @@ img:e.target.result
 };
 
 properties.push(newProperty);
-localStorage.setItem("properties", JSON.stringify(properties));
+
+saveProperties();
 
 displayProperties();
 
+if(isAdmin) renderAdminList();
+
 alert("Property Added ✅");
 
-// CLEAR FORM
 document.getElementById("pname").value="";
 document.getElementById("pprice").value="";
 document.getElementById("pdesc").value="";
 document.getElementById("pimage").value="";
-}
+
+};
 
 reader.readAsDataURL(file);
+
+}
+
+// ADMIN LOGIN
+function adminLogin(){
+
+let password = document.getElementById("adminPassword").value;
+
+if(password === ADMIN_PASSWORD){
+
+isAdmin = true;
+
+document.getElementById("adminLogin").style.display="none";
+
+document.getElementById("adminDashboard").style.display="block";
+
+displayProperties();
+
+renderAdminList();
+
+alert("Admin Login Successful ✅");
+
+}else{
+
+alert("Incorrect Password!");
+
+}
+
+}
+
+// ADMIN LOGOUT
+function adminLogout(){
+
+isAdmin = false;
+
+document.getElementById("adminLogin").style.display="block";
+
+document.getElementById("adminDashboard").style.display="none";
+
+document.getElementById("adminPassword").value="";
+
+displayProperties();
+
+}
+
+// ADMIN LIST
+function renderAdminList(){
+
+if(!isAdmin) return;
+
+let list = document.getElementById("adminPropertyList");
+
+document.getElementById("propertyCount").innerText =
+"Total Listings: " + properties.length;
+
+list.innerHTML = "";
+
+properties.forEach((p,index)=>{
+
+list.innerHTML += `
+
+<div style="background:#222;padding:15px;margin:15px 0;border-radius:8px;text-align:left;">
+
+<h4 style="color:#f4b400;">${p.name}</h4>
+
+<p>${p.price}</p>
+
+<div class="admin-actions">
+
+<button class="edit-btn" onclick="editProperty(${index})">
+Edit Listing
+</button>
+
+<button class="delete-btn" onclick="deleteProperty(${index})">
+Delete Listing
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+// EDIT PROPERTY
+function editProperty(index){
+
+if(!isAdmin) return;
+
+let p = properties[index];
+
+let newName = prompt("Edit Property Name:",p.name);
+
+if(newName === null) return;
+
+let newPrice = prompt("Edit Property Price:",p.price);
+
+if(newPrice === null) return;
+
+let newDesc = prompt("Edit Property Description:",p.desc);
+
+if(newDesc === null) return;
+
+if(!newName.trim() || !newPrice.trim() || !newDesc.trim()){
+
+alert("Fields cannot be empty!");
+
+return;
+
+}
+
+properties[index].name = newName.trim();
+
+properties[index].price = newPrice.trim();
+
+properties[index].desc = newDesc.trim();
+
+saveProperties();
+
+displayProperties();
+
+renderAdminList();
+
+alert("Property Updated Successfully ✅");
+
+}
+
+// DELETE PROPERTY
+function deleteProperty(index){
+
+if(!isAdmin) return;
+
+let confirmDelete = confirm(
+"Are you sure you want to permanently delete this property?"
+);
+
+if(!confirmDelete) return;
+
+properties.splice(index,1);
+
+saveProperties();
+
+displayProperties();
+
+renderAdminList();
+
+alert("Property Deleted Successfully ✅");
+
 }
 
 // WHATSAPP ENQUIRY
-function enquire(name){
-window.open(`https://wa.me/918402933354?text=I am interested in ${name}`);
+function enquire(index){
+
+let name = properties[index].name;
+
+window.open(
+`https://wa.me/918402933354?text=${encodeURIComponent("I am interested in "+name)}`,
+"_blank"
+);
+
 }
 
 // BOOK APPOINTMENT
 function book(){
+
 let name=document.getElementById("name").value;
 let phone=document.getElementById("phone").value;
 let property=document.getElementById("property").value;
 
-let msg = 
+let msg =
 "REAL ESTATE APPOINTMENT %0A%0A"+
 "Name: "+name+"%0A"+
 "Phone: "+phone+"%0A"+
 "Property: "+property;
 
-window.open("https://wa.me/918402933354?text="+msg);
+window.open("https://wa.me/918402933354?text="+msg,"_blank");
+
 }
+
+// INITIAL DISPLAY
+displayProperties();
 
 </script>
 
