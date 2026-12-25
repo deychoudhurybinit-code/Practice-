@@ -6,14 +6,6 @@
 <title>DCCV | DEY CHOUDHURY CONSTRUCTION VENTURES</title>
 <meta name="description" content="DEY CHOUDHURY CONSTRUCTION VENTURES provides construction services in Silchar Assam including architecture, labour supply, construction materials, hardware, machinery rental and shuttering rental.">
 
-<!-- DCCV PWA APP SETTINGS -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1f3a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DCCV">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-
 <style>
 body{margin:0;font-family:Arial, Helvetica, sans-serif;background:#000;color:#fff;}
 
@@ -205,25 +197,6 @@ padding:10px;
 margin-bottom:10px;
 font-size:14px;
 }
-
-/* DCCV APP INSTALL BUTTON */
-#installAppBtn{
-background:#f4b400;
-color:#000;
-border:2px solid #f4b400;
-padding:12px 22px;
-border-radius:6px;
-font-weight:bold;
-font-size:15px;
-cursor:pointer;
-width:auto;
-margin-top:15px;
-}
-
-#installAppBtn:hover{
-background:#fff;
-color:#0b1f3a;
-}
 </style>
 </head>
 
@@ -252,11 +225,6 @@ color:#0b1f3a;
 <br><br>
 <button onclick="openAuth()" style="background:#f4b400;border:none;padding:10px;border-radius:5px;font-weight:bold;">Login</button>
 <button onclick="logoutUser()" id="logoutBtn" style="background:red;border:none;padding:10px;border-radius:5px;font-weight:bold;display:none;">Logout</button>
-
-<!-- DCCV APP INSTALL OPTION -->
-<button id="installAppBtn" type="button" onclick="installDCCVApp()">
-📲 INSTALL DCCV APP
-</button>
 
 </section>
 
@@ -338,7 +306,7 @@ interior design and paints.
 
 <a class="facebook" href="https://www.facebook.com/share/1HUnXgHPKJ/" target="_blank">
 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 24 24">
-<path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.8v-3h2.8V9.5c0-2.8 1.7-4.3 4.2-4.3 1.2 0 2.4.2 2.4.2v2.7h-1.4c-1.4 0-1.8.9-1.8 1.8V12h3.1l-.5 3h-2.6v7A10 10 0 0 0 22 12z"/>
+<path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.8v-3h2.8V9.5c0-2.8 1.7-4.3 4.2-4.3 1.2 0  2.4.2 2.4.2v2.7h-1.4c-1.4 0-1.8.9-1.8 1.8V12h3.1l-.5 3h-2.6v7A10 10 0 0 0 22 12z"/>
 </svg>
 </a>
 
@@ -479,87 +447,6 @@ Details:
 ${details}`;
 
 window.open("https://wa.me/918402933354?text="+encodeURIComponent(message));
-}
-
-/* ==================================
-   DCCV APP INSTALLATION
-================================== */
-
-let deferredPrompt = null;
-
-const installBtn = document.getElementById("installAppBtn");
-
-async function installDCCVApp(){
-
-    // App is already installed
-    if(window.matchMedia("(display-mode: standalone)").matches ||
-       window.navigator.standalone === true){
-        alert("DCCV App is already installed!");
-        return;
-    }
-
-    // Supported Android installation prompt
-    if(deferredPrompt){
-        deferredPrompt.prompt();
-
-        const result = await deferredPrompt.userChoice;
-
-        if(result.outcome === "accepted"){
-            installBtn.style.display = "none";
-        }
-
-        deferredPrompt = null;
-        return;
-    }
-
-    // Browser fallback for Android/iPhone
-    alert(
-        "To install DCCV App:\n\n" +
-        "ANDROID:\n" +
-        "1. Open Chrome menu (three dots).\n" +
-        "2. Select Install app or Add to Home screen.\n" +
-        "3. Confirm installation.\n\n" +
-        "IPHONE:\n" +
-        "1. Open Safari Share menu.\n" +
-        "2. Select Add to Home Screen.\n" +
-        "3. Tap Add."
-    );
-}
-
-window.addEventListener("beforeinstallprompt", function(event){
-
-    event.preventDefault();
-
-    deferredPrompt = event;
-
-    installBtn.style.display = "inline-block";
-
-});
-
-window.addEventListener("appinstalled", function(){
-
-    installBtn.style.display = "none";
-
-    alert("DCCV App installed successfully!");
-
-});
-
-/* SERVICE WORKER REGISTRATION */
-
-if("serviceWorker" in navigator){
-
-    window.addEventListener("load", function(){
-
-        navigator.serviceWorker.register("./sw.js")
-        .then(function(registration){
-            console.log("DCCV Service Worker registered:", registration.scope);
-        })
-        .catch(function(error){
-            console.log("DCCV Service Worker error:", error);
-        });
-
-    });
-
 }
 </script>
 
